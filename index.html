@@ -1,0 +1,366 @@
+index.html<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend-интенсив: HTML и CSS</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        h2 { color: var(--primary); font-size: 1.8rem; border-left: 5px solid var(--primary); padding-left: 1rem; margin-bottom: 1.5rem; }
+        h3 { color: #334155; margin-top: 1.5rem; }
+
+        .theory-box {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+
+        code {
+            background: #e2e8f0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+        }
+
+        .quiz-mini {
+            background: #fffbeb;
+            border: 2px dashed #fef3c7;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+
+        /* Exam Grid */
+        .question-card { 
+            background: #fff; 
+            padding: 1.5rem; 
+            border-radius: 10px; 
+            margin-bottom: 1.5rem; 
+            border: 1px solid #e2e8f0;
+        }
+        .options-grid { display: grid; gap: 10px; margin-top: 1rem; }
+        .option {
+            padding: 12px;
+            border: 2px solid #f1f5f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option:hover { border-color: var(--primary); background: #f8fafc; }
+        .option.selected { background: var(--primary); color: white; border-color: var(--primary); }
+
+        #final-test-area { display: none; }
+        #results { display: none; text-align: center; padding: 3rem; }
+        .grade-badge { font-size: 5rem; font-weight: 800; margin: 1rem 0; }
+        
+        .grade-5 { color: var(--success); }
+        .grade-4 { color: #84cc16; }
+        .grade-3 { color: var(--warning); }
+        .grade-2 { color: var(--danger); }
+
+        hr { border: 0; border-top: 1px solid #e2e8f0; margin: 2rem 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Интенсив по Frontend (HTML/CSS)</h1>
+    <p>Полное руководство: от основ семантики до стандартов доступности</p>
+</header>
+
+<nav>
+    <a href="#section1">1. Семантика</a>
+    <a href="#section2">2. Каскад</a>
+    <a href="#section3">3. Position</a>
+    <a href="#section4">4. Flexbox</a>
+    <a href="#section5">5. Адаптивность</a>
+    <a href="#section6">6. Доступность</a>
+    <a href="#final-test-area" onclick="showTest()">🔥 ИТОГОВЫЙ ТЕСТ</a>
+</nav>
+
+<div class="container" id="content-main">
+
+    <section id="section1">
+        <h2>Раздел 1: Семантический HTML</h2>
+        <div class="theory-box">
+            <p><strong>Семантика</strong> — это использование HTML-тегов в соответствии с их смысловым назначением. Это делает код понятным для поисковиков (SEO) и людей с ограниченными возможностями.</p>
+            <ul>
+                <li><code>&lt;header&gt;</code> — шапка сайта.</li>
+                <li><code>&lt;main&gt;</code> — уникальное содержание страницы (только один раз!).</li>
+                <li><code>&lt;article&gt;</code> — независимый контент (пост, новость).</li>
+                <li><code>&lt;section&gt;</code> — тематический раздел.</li>
+            </ul>
+        </div>
+        
+    </section>
+
+    <section id="section2">
+        <h2>Раздел 2: Специфичность и каскад</h2>
+        <div class="theory-box">
+            <p>Если на элемент действуют разные правила, браузер считает их "вес" (A-B-C-D):</p>
+            <ol>
+                <li><strong>Style:</strong> 1000 очков (внутри тега).</li>
+                <li><strong>ID (#):</strong> 100 очков.</li>
+                <li><strong>Классы (.):</strong> 10 очков.</li>
+                <li><strong>Теги:</strong> 1 очко.</li>
+            </ol>
+            <p><em>!important</em> перебивает все, но использовать его — дурной тон.</p>
+        </div>
+        
+    </section>
+
+    <section id="section3">
+        <h2>Раздел 3: Модели позиционирования</h2>
+        <div class="theory-box">
+            <ul>
+                <li><code>static</code> — стандартное поведение.</li>
+                <li><code>relative</code> — сдвиг относительно своего места.</li>
+                <li><code>absolute</code> — вылетает из потока, ищет ближайшего <em>не-static</em> родителя.</li>
+                <li><code>fixed</code> — прибивается к экрану навсегда.</li>
+                <li><code>sticky</code> — "умное" прилипание при скролле.</li>
+            </ul>
+        </div>
+        
+    </section>
+
+    <section id="section4">
+        <h2>Раздел 4: Flexbox</h2>
+        <div class="theory-box">
+            <p>Работает по двум осям: Главная (Main) и Поперечная (Cross).</p>
+            <ul>
+                <li><code>justify-content</code> — выравнивание по горизонтали (обычно).</li>
+                <li><code>align-items</code> — выравнивание по вертикали.</li>
+                <li><code>flex-direction: column</code> — меняет оси местами.</li>
+            </ul>
+        </div>
+        
+    </section>
+
+    <section id="section5">
+        <h2>Раздел 5: Адаптивная верстка (RWD)</h2>
+        <div class="theory-box">
+            <p>Основана на медиа-запросах <code>@media</code>. Подход <strong>Mobile First</strong> означает, что мы сначала пишем стили для телефона, а затем расширяем их для ПК через <code>min-width</code>.</p>
+        </div>
+        
+    </section>
+
+    <section id="section6">
+        <h2>Раздел 6: Доступность (a11y)</h2>
+        <div class="theory-box">
+            <p>Сайт должен быть доступен всем. Главные инструменты: <strong>alt</strong> для картинок, управление через <strong>Tab</strong> и правильные <strong>label</strong> для форм.</p>
+        </div>
+        
+    </section>
+
+    <div style="text-align: center; margin-top: 3rem;">
+        <button class="btn" style="font-size: 1.5rem; padding: 20px 50px;" onclick="showTest()">НАЧАТЬ ИТОГОВЫЙ ЭКЗАМЕН</button>
+    </div>
+</div>
+
+<div class="container" id="final-test-area">
+    <section>
+        <h2>Финальный экзамен (30 вопросов)</h2>
+        <p>Выберите один правильный вариант в каждом вопросе.</p>
+        <div id="quiz-container"></div>
+        <button class="btn" id="submit-btn" onclick="calculateResult()">Узнать мою оценку</button>
+    </section>
+</div>
+
+<div class="container" id="results">
+    <section>
+        <h2>Ваш результат</h2>
+        <div id="grade-badge" class="grade-badge"></div>
+        <h3 id="score-text"></h3>
+        <p id="feedback-text"></p>
+        <button class="btn" onclick="location.reload()">Пройти обучение еще раз</button>
+    </section>
+</div>
+
+<script>
+    const questions = [
+        // Семантика (5)
+        { q: "Какой тег обозначает навигационное меню?", a: ["<menu>", "<ul>", "<nav>", "<links>"], c: 2 },
+        { q: "Сколько тегов <main> может быть на одной странице?", a: ["Сколько угодно", "Один", "Два", "Ни одного"], c: 1 },
+        { q: "Для чего нужен тег <footer>?", a: ["Для заголовка", "Для подвала сайта/секции", "Для рекламы", "Для основного текста"], c: 1 },
+        { q: "Является ли тег <div> семантическим?", a: ["Да", "Нет", "Только в HTML5", "Зависит от класса"], c: 1 },
+        { q: "Какой тег лучше использовать для записи в блоге?", a: ["<section>", "<article>", "<div>", "<aside>"], c: 1 },
+
+        // Специфичность (5)
+        { q: "Каков вес ID-селектора?", a: ["1", "10", "100", "1000"], c: 2 },
+        { q: "Какой селектор важнее: .class или #id?", a: [".class", "#id", "Они равны", "Зависит от порядка"], c: 1 },
+        { q: "Сколько очков дает селектор тега (например, p)?", a: ["1", "10", "100", "0"], c: 0 },
+        { q: "Что произойдет, если два правила имеют одинаковый вес?", a: ["Применится первое", "Применится последнее", "Стили смешаются", "Ничего не применится"], c: 1 },
+        { q: "Какую специфичность имеет инлайновый стиль (style=...)?", a: ["100", "1000", "10", "Бесконечно"], c: 1 },
+
+        // Position (5)
+        { q: "Значение position по умолчанию?", a: ["relative", "absolute", "static", "fixed"], c: 2 },
+        { q: "Относительно чего позиционируется position: fixed?", a: ["Родителя", "Ближайшего relative", "Вьюпорта (окна)", "Body"], c: 2 },
+        { q: "Как вырвать элемент из потока так, чтобы он искал ближайшего родителя?", a: ["relative", "fixed", "absolute", "sticky"], c: 2 },
+        { q: "Свойство для наложения слоев?", a: ["layer", "z-index", "z-position", "stack"], c: 1 },
+        { q: "Работает ли top/left для position: static?", a: ["Да", "Нет", "Только с flex", "Только в Chrome"], c: 1 },
+
+        // Flexbox (5)
+        { q: "За главную ось отвечает свойство...", a: ["align-items", "justify-content", "flex-wrap", "display"], c: 1 },
+        { q: "Свойство для переноса flex-элементов?", a: ["flex-wrap", "overflow", "display-wrap", "flex-direction"], c: 0 },
+        { q: "Как сделать колонку вместо строки во flex?", a: ["direction: col", "flex-direction: column", "align: column", "flex-type: col"], c: 1 },
+        { q: "justify-content: space-between делает что?", a: ["Центрирует", "Прижимает к краям", "Равномерно распределяет с отступами", "Схлопывает"], c: 1 },
+        { q: "align-items: center выравнивает...", a: ["По главной оси", "По поперечной оси", "Текст внутри", "Весь контейнер"], c: 1 },
+
+        // Адаптивность (5)
+        { q: "С какого символа начинается медиа-запрос?", a: ["$", "#", "@", "!"], c: 2 },
+        { q: "Mobile First — это использование...", a: ["max-width", "min-width", "only-mobile", "flex"], c: 1 },
+        { q: "Зачем нужен <meta name='viewport'>?", a: ["Для SEO", "Для масштабирования на мобильных", "Для иконок", "Для темной темы"], c: 1 },
+        { q: "Условие @media (max-width: 600px) сработает на...", a: ["Ширине 700px", "Ширине 500px", "Только на планшетах", "На любых экранах"], c: 1 },
+        { q: "Какая единица измерения относительная?", a: ["px", "rem", "cm", "pt"], c: 1 },
+
+        // Доступность (5)
+        { q: "Обязательный атрибут для <img>?", a: ["src и title", "src и alt", "src и class", "только src"], c: 1 },
+        { q: "Что такое a11y?", a: ["Версия CSS", "Accessibility", "Тип шрифта", "Название фреймворка"], c: 1 },
+        { q: "Как скрыть декоративное фото от скринридера?", a: ["Удалить его", "alt=''", "alt='декор'", "display: hidden"], c: 1 },
+        { q: "Клавиша для навигации без мыши?", a: ["Enter", "Space", "Tab", "Shift"], c: 2 },
+        { q: "Должен ли быть фокус у ссылок?", a: ["Да, обязательно", "Нет, это некрасиво", "Только на мобильных", "По желанию"], c: 0 }
+    ];
+
+    let userAnswers = new Array(30).fill(null);
+
+    function showTest() {
+        document.getElementById('content-main').style.display = 'none';
+        document.getElementById('final-test-area').style.display = 'block';
+        renderQuiz();
+        window.scrollTo(0,0);
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = questions.map((q, i) => `
+            <div class="question-card">
+                <p><strong>Вопрос ${i+1}:</strong> ${q.q}</p>
+                <div class="options-grid">
+                    ${q.a.map((opt, optIdx) => `
+                        <div class="option" id="q${i}o${optIdx}" onclick="select(${i}, ${optIdx})">${opt}</div>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function select(qIdx, oIdx) {
+        questions[qIdx].a.forEach((_, i) => document.getElementById(`q${qIdx}o${i}`).classList.remove('selected'));
+        document.getElementById(`q${qIdx}o${oIdx}`).classList.add('selected');
+        userAnswers[qIdx] = oIdx;
+    }
+
+    function calculateResult() {
+        if (userAnswers.includes(null)) {
+            alert("Пожалуйста, ответьте на все 30 вопросов!");
+            return;
+        }
+
+        let score = 0;
+        userAnswers.forEach((ans, i) => { if (ans === questions[i].c) score++; });
+
+        let grade = 2;
+        if (score >= 25) grade = 5;
+        else if (score >= 20) grade = 4;
+        else if (score >= 15) grade = 3;
+
+        document.getElementById('final-test-area').style.display = 'none';
+        document.getElementById('results').style.display = 'block';
+        
+        const badge = document.getElementById('grade-badge');
+        badge.textContent = grade;
+        badge.className = `grade-badge grade-${grade}`;
+        
+        document.getElementById('score-text').textContent = `Ваш счет: ${score} из 30`;
+        document.getElementById('feedback-text').textContent = grade >= 4 ? "Поздравляем! Вы отлично справились!" : "Хорошая попытка, но теорию стоит повторить.";
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
